@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: kafka-publisher
+
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/postgres}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:hanati1!}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        default_schema: "`kafka-publisher`"
+
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+
+outbox:
+  relay:
+    poll-interval-ms: 3000
+    batch-size: 100
+    max-retry: 5
+    topic: onchain.outbox.command

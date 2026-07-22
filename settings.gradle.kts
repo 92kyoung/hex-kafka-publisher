@@ -1,1 +1,1 @@
-rootProject.name = "outbox-kafka-hexagonal"
+rootProject.name = "kafka_publisher"
