@@ -1,4 +1,4 @@
-package com.hanati.kafka_publisher.domain
+package com.hanati.publisher.domain
 
 import java.time.OffsetDateTime
 

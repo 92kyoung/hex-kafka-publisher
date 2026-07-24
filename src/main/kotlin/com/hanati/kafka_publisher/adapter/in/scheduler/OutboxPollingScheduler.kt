@@ -1,6 +1,6 @@
-package com.hanati.kafka_publisher.adapter.incoming.scheduler
+package com.hanati.publisher.adapter.incoming.scheduler
 
-import com.hanati.kafka_publisher.application.port.incoming.RelayOutboxCommandsUseCase
+import com.hanati.publisher.application.port.incoming.RelayOutboxCommandsUseCase
 import org.springframework.scheduling.annotation.Scheduled
 import org.springframework.stereotype.Component
 

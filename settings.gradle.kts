@@ -1,1 +1,1 @@
-rootProject.name = "kafka_publisher"
+rootProject.name = "publisher"

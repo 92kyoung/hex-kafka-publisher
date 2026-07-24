@@ -1,4 +1,4 @@
-package com.hanati.kafka_publisher.adapter.outgoing.persistence
+package com.hanati.publisher.adapter.outgoing.persistence
 
 import org.springframework.data.jpa.repository.JpaRepository
 import org.springframework.data.jpa.repository.Query

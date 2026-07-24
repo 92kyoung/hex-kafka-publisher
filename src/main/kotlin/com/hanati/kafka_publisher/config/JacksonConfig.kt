@@ -1,4 +1,4 @@
-package com.hanati.kafka_publisher.config
+package com.hanati.publisher.config
 
 import tools.jackson.databind.ObjectMapper
 import tools.jackson.databind.json.JsonMapper

@@ -1,6 +1,6 @@
-package com.hanati.kafka_publisher.application.port.outgoing
+package com.hanati.publisher.application.port.outgoing
 
-import com.hanati.kafka_publisher.domain.BlockchainOutbox
+import com.hanati.publisher.domain.BlockchainOutbox
 
 /**
  * 아웃바운드 포트 (Driven Port).

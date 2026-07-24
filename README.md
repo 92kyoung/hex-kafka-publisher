@@ -1,4 +1,4 @@
-# kafka_publisher
+# publisher
 
 헥사고날 아키텍처 + 트랜잭셔널 아웃박스 패턴으로 만든 블록체인 명령 릴레이 예제 (Kotlin + Spring Boot).
 

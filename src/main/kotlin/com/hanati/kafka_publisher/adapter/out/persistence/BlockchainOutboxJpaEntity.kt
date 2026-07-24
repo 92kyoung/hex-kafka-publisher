@@ -1,7 +1,11 @@
-package com.hanati.kafka_publisher.adapter.outgoing.persistence
 
-import com.hanati.kafka_publisher.domain.BlockchainOutbox
-import com.hanati.kafka_publisher.domain.OutboxStatus
+
+
+
+package com.hanati.publisher.adapter.outgoing.persistence
+
+import com.hanati.publisher.domain.BlockchainOutbox
+import com.hanati.publisher.domain.OutboxStatus
 import jakarta.persistence.Column
 import jakarta.persistence.Entity
 import jakarta.persistence.EnumType

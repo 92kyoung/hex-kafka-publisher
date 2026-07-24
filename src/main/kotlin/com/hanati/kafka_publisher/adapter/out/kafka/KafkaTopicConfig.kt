@@ -1,4 +1,4 @@
-package com.hanati.kafka_publisher.adapter.outgoing.kafka
+package com.hanati.publisher.adapter.outgoing.kafka
 
 import org.apache.kafka.clients.admin.NewTopic
 import org.springframework.beans.factory.annotation.Value
@@ -18,3 +18,4 @@ class KafkaTopicConfig {
 			.replicas(1)
 			.build()
 }
+

@@ -1,7 +1,7 @@
-package com.hanati.kafka_publisher.adapter.outgoing.kafka
+package com.hanati.publisher.adapter.outgoing.kafka
 
-import com.hanati.kafka_publisher.application.port.outgoing.PublishOutboxCommandPort
-import com.hanati.kafka_publisher.domain.BlockchainOutbox
+import com.hanati.publisher.application.port.outgoing.PublishOutboxCommandPort
+import com.hanati.publisher.domain.BlockchainOutbox
 import org.springframework.beans.factory.annotation.Value
 import org.springframework.kafka.core.KafkaTemplate
 import org.springframework.stereotype.Component

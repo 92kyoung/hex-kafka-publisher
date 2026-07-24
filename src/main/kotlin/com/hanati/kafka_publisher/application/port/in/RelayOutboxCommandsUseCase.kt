@@ -1,4 +1,4 @@
-package com.hanati.kafka_publisher.application.port.incoming
+package com.hanati.publisher.application.port.incoming
 
 /**
  * 인바운드 포트 (Driving Port).

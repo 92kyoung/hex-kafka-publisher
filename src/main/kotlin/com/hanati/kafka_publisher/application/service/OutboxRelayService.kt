@@ -1,10 +1,10 @@
-package com.hanati.kafka_publisher.application.service
+package com.hanati.publisher.application.service
 
-import com.hanati.kafka_publisher.application.port.incoming.RelayOutboxCommandsUseCase
-import com.hanati.kafka_publisher.application.port.outgoing.OutboxCommandPersistencePort
-import com.hanati.kafka_publisher.application.port.outgoing.PublishOutboxCommandPort
-import com.hanati.kafka_publisher.domain.BlockchainOutbox
-import com.hanati.kafka_publisher.domain.OutboxStatus
+import com.hanati.publisher.application.port.incoming.RelayOutboxCommandsUseCase
+import com.hanati.publisher.application.port.outgoing.OutboxCommandPersistencePort
+import com.hanati.publisher.application.port.outgoing.PublishOutboxCommandPort
+import com.hanati.publisher.domain.BlockchainOutbox
+import com.hanati.publisher.domain.OutboxStatus
 import org.slf4j.LoggerFactory
 import org.springframework.beans.factory.annotation.Value
 import org.springframework.stereotype.Service

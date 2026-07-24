@@ -1,7 +1,7 @@
-package com.hanati.kafka_publisher.adapter.outgoing.persistence
+package com.hanati.publisher.adapter.outgoing.persistence
 
-import com.hanati.kafka_publisher.application.port.outgoing.OutboxCommandPersistencePort
-import com.hanati.kafka_publisher.domain.BlockchainOutbox
+import com.hanati.publisher.application.port.outgoing.OutboxCommandPersistencePort
+import com.hanati.publisher.domain.BlockchainOutbox
 import org.springframework.stereotype.Component
 import org.springframework.transaction.annotation.Transactional
 

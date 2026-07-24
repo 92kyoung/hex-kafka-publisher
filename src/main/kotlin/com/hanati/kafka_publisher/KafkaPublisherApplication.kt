@@ -1,4 +1,4 @@
-package com.hanati.kafka_publisher
+package com.hanati.publisher
 
 import org.springframework.boot.autoconfigure.SpringBootApplication
 import org.springframework.boot.runApplication
