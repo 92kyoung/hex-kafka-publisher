@@ -1,10 +1,46 @@
 services:
+  publisher:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: kafka-publisher
+
+    ports:
+      - "18080:8080"
+
+    environment:
+      # tmgr_blockchain_outbox 테이블은 devdb가 아니라 postgres DB의 kafka-publisher 스키마에 있다
+      DB_URL: jdbc:postgresql://postgres18:5432/postgres
+      DB_USERNAME: postgres
+      DB_PASSWORD: hanati1!
+      # kafka 서비스의 내부 리스너(INTERNAL, 29092)로 접속 - 컨테이너 간 통신이라 localhost:9092가 아니다.
+      KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+
+    depends_on:
+      - kafka
+      - postgres18
+
+  postgres18:
+    image: postgres:latest
+    container_name: postgres18
+
+    ports:
+      - "15432:5432"
+
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: hanati1!
+      POSTGRES_DB: postgres
+
+    volumes:
+      - postgres18-data:/var/lib/postgresql
+
   kafka:
     image: apache/kafka:latest
     container_name: kafka
 
     ports:
-      - "9092:9092"
+      - "19092:9092"
 
     environment:
       # KRaft
@@ -34,7 +70,7 @@ services:
     container_name: kafka-ui
 
     ports:
-      - "8081:8080"
+      - "18081:8080"
 
     environment:
       KAFKA_CLUSTERS_0_NAME: local
@@ -45,3 +81,5 @@ services:
 
 volumes:
   kafka-data:
+  postgres18-data:
+    external: true
