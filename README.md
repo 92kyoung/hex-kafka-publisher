@@ -45,11 +45,15 @@ Docker가 설치되어 있다면:
 docker compose up -d
 ```
 
-- Kafka: `localhost:9092`
-- Kafka UI (토픽/메시지 확인용): http://localhost:8081
+- Kafka: `localhost:19092`
+- Kafka UI (토픽/메시지 확인용): http://localhost:18081
+- postgresql18 : `localhost:15432`
+- kafka-publishser : `localhost:18080`
 
-`docker-compose.yml`에는 Postgres가 포함되어 있지 않다. DB는 환경에 따라(dev/local 등)
-별도로 준비하고 아래 환경변수로 연결 정보를 주입한다.
+### ddl 실행
+sql/ddl.sql
+outbox 테이블 생성
+
 
 ### 2. 환경변수 설정
 
@@ -65,24 +69,18 @@ KAFKA_BOOTSTRAP_SERVERS   기본값 localhost:9092 (생략 가능)
 `ddl-auto: validate`이므로 스키마(`tmgr_blockchain_outbox` 포함)는 마이그레이션 등으로
 미리 준비되어 있어야 한다.
 
-### 3. 애플리케이션 실행
-
-```bash
-./gradlew bootRun
-```
-
 ### 4. 동작 확인
 
+
 - 외부 프로세스(또는 직접 SQL)로 `tmgr_blockchain_outbox`에 `status = PENDING` 행을 INSERT
+
+ -- sql/sample-data.sql 실행 
+
 - 최대 3초 이내에 `status`가 `PROCESSING` → `DONE`으로 바뀌는 것을 확인
 - Kafka UI(http://localhost:8081)에서 `onchain.outbox.command` 토픽에 메시지가 들어온 것을 확인
 - 애플리케이션 로그에서 `아웃박스 명령 발행 성공` 로그 확인
 
-### Kafka 없이 동작만 확인하고 싶다면
-
-Kafka가 안 떠 있어도 폴링 자체는 정상 동작한다. 다만 발행 시도가 실패하면서
-재시도 카운트가 올라가고, `outbox.relay.max-retry`(기본 5)회 실패 시 `FAILED` 상태로
-바뀐다. 이 재시도 동작 자체가 아웃박스 패턴이 주는 안정성을 보여주는 부분이다.
+ 자체가 아웃박스 패턴이 주는 안정성을 보여주는 부분이다.
 
 ## 설정값 (`outbox.relay.*`)
 
@@ -93,8 +91,3 @@ Kafka가 안 떠 있어도 폴링 자체는 정상 동작한다. 다만 발행 �
 | `max-retry` | 5 | 최종 `FAILED` 처리 전까지 허용할 재시도 횟수 |
 | `topic` | `onchain.outbox.command` | 발행 대상 Kafka 토픽 |
 
-## 확장 아이디어
-
-- 폴링 대신 Debezium CDC로 outbox 테이블 변경 감지 → Kafka Connect로 발행 (폴링 부하 제거)
-- `tmgr_blockchain_outbox`에 오래 지난 `DONE`/`FAILED` 행을 주기적으로 삭제하는 클린업 배치 추가
-- Kafka Consumer 쪽도 동일하게 헥사고날로 구성 (inbound adapter로 Kafka Listener 추가)

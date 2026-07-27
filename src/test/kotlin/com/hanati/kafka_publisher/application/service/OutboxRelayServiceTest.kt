@@ -4,6 +4,7 @@ import com.hanati.publisher.application.port.outgoing.OutboxCommandPersistencePo
 import com.hanati.publisher.application.port.outgoing.PublishOutboxCommandPort
 import com.hanati.publisher.domain.BlockchainOutbox
 import com.hanati.publisher.domain.OutboxStatus
+import io.micrometer.tracing.test.simple.SimpleTracer
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
@@ -30,6 +31,7 @@ class OutboxRelayServiceTest {
 		OutboxRelayService(
 			outboxCommandPersistencePort = persistencePort,
 			publishOutboxCommandPort = publishPort,
+			tracer = SimpleTracer(),
 			batchSize = 100,
 			maxRetry = maxRetry,
 		)
