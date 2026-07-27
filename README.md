@@ -45,19 +45,18 @@ config/                    Jackson 등 공통 설정
 인프라 없이도 뜰 수 있게 하기 위함이다 (그럴 땐 `.env`의 `DB_URL`/`KAFKA_BOOTSTRAP_SERVERS`만
 그 주소로 바꾸면 된다). `publisher`는 `Dockerfile`로 매번 새로 빌드된다.
 
+`.env`는 비밀번호가 들어있어 git에 커밋되지 않으므로, 처음 클론했다면 먼저 예시 파일을 복사한다:
+
+```bash
+cp .env.example .env
+```
+
 로컬 Postgres/Kafka까지 전부 같이 띄우려면 세 파일을 합쳐서 실행:
 
 ```bash
 docker compose -f docker-compose.yml -f docker-compose.db.yml -f docker-compose.kafka.yml up -d --build
 ```
 
-<<<<<<< Updated upstream
-- Kafka: `localhost:9092`
-- Kafka UI (토픽/메시지 확인용): http://localhost:8081
-
-`docker-compose.yml`에는 Postgres가 포함되어 있지 않다. DB는 환경에 따라(dev/local 등)
-별도로 준비하고 아래 환경변수로 연결 정보를 주입한다.
-=======
 이미 다른 Postgres/Kafka에 붙이는 경우(로컬 인프라 불필요)라면 기본 파일만, 필요한 것만
 골라서 합쳐도 된다(예: db만 로컬로 쓰고 Kafka는 외부):
 
@@ -86,7 +85,6 @@ docker compose logs -f publisher
 
 `sql/ddl.sql`로 `tmgr_blockchain_outbox` 테이블을 생성한다 (`ddl-auto: validate`라 스키마는
 마이그레이션 등으로 미리 준비되어 있어야 함).
->>>>>>> Stashed changes
 
 ### 2. 환경변수 설정 (Docker 없이 직접 실행할 때만)
 
@@ -94,34 +92,18 @@ docker compose logs -f publisher
 없다. `./gradlew bootRun`처럼 Docker 밖에서 직접 띄울 때만 필요하다.
 
 ```
-DB_URL              기본값 jdbc:postgresql://localhost:5432/postgres
-DB_USERNAME         기본값 postgres
-DB_PASSWORD         기본값 hanati1!
-KAFKA_BOOTSTRAP_SERVERS   기본값 localhost:9092
+DB_URL                     기본값 jdbc:postgresql://localhost:5432/postgres
+DB_USERNAME                기본값 postgres
+DB_PASSWORD                기본값 hanati1!
+KAFKA_BOOTSTRAP_SERVERS    기본값 localhost:9092
+OUTBOX_POLL_INTERVAL_MS    기본값 3000
+OUTBOX_BATCH_SIZE          기본값 100
+OUTBOX_MAX_RETRY           기본값 5
+OUTBOX_TOPIC               기본값 onchain.outbox.command
 ```
 
 ### 3. 동작 확인
 
-<<<<<<< Updated upstream
-### 3. 애플리케이션 실행
-
-```bash
-./gradlew bootRun
-```
-
-### 4. 동작 확인
-
-- 외부 프로세스(또는 직접 SQL)로 `tmgr_blockchain_outbox`에 `status = PENDING` 행을 INSERT
-- 최대 3초 이내에 `status`가 `PROCESSING` → `DONE`으로 바뀌는 것을 확인
-- Kafka UI(http://localhost:8081)에서 `onchain.outbox.command` 토픽에 메시지가 들어온 것을 확인
-- 애플리케이션 로그에서 `아웃박스 명령 발행 성공` 로그 확인
-
-### Kafka 없이 동작만 확인하고 싶다면
-
-Kafka가 안 떠 있어도 폴링 자체는 정상 동작한다. 다만 발행 시도가 실패하면서
-재시도 카운트가 올라가고, `outbox.relay.max-retry`(기본 5)회 실패 시 `FAILED` 상태로
-바뀐다. 이 재시도 동작 자체가 아웃박스 패턴이 주는 안정성을 보여주는 부분이다.
-=======
 - `sql/sample-data.sql` 실행 — `aggregate_id`를 랜덤 UUID로, `command_type`을 `MINT`로 해서
   `tmgr_blockchain_outbox`에 `status = PENDING` 행 3건을 INSERT하고, 방금 넣은 행만 골라서
   보여주는 SELECT까지 같이 실행된다.
@@ -161,7 +143,6 @@ management:
   막히지 않는지를 검증
 
 결과 리포트는 `build/reports/tests/test/index.html`.
->>>>>>> Stashed changes
 
 ## 설정값 (`outbox.relay.*`)
 
