@@ -9,77 +9,15 @@ services:
       - "18080:8080"
 
     environment:
+      # 컨테이너 기본 타임존이 UTC라 로그 타임스탬프가 KST로 안 찍힘
+      TZ: Asia/Seoul
       # tmgr_blockchain_outbox 테이블은 devdb가 아니라 postgres DB의 kafka-publisher 스키마에 있다
-      DB_URL: jdbc:postgresql://postgres18:5432/postgres
-      DB_USERNAME: postgres
-      DB_PASSWORD: hanati1!
+      DB_URL: ${DB_URL}
+      DB_USERNAME: ${DB_USERNAME}
+      DB_PASSWORD: ${DB_PASSWORD}
       # kafka 서비스의 내부 리스너(INTERNAL, 29092)로 접속 - 컨테이너 간 통신이라 localhost:9092가 아니다.
-      KAFKA_BOOTSTRAP_SERVERS: kafka:29092
-
-    depends_on:
-      - kafka
-      - postgres18
-
-  postgres18:
-    image: postgres:latest
-    container_name: postgres18
-
-    ports:
-      - "15432:5432"
-
-    environment:
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: hanati1!
-      POSTGRES_DB: postgres
-
-    volumes:
-      - postgres18-data:/var/lib/postgresql
-
-  kafka:
-    image: apache/kafka:latest
-    container_name: kafka
-
-    ports:
-      - "19092:9092"
-
-    environment:
-      # KRaft
-      KAFKA_NODE_ID: 1
-      KAFKA_PROCESS_ROLES: broker,controller
-      KAFKA_CLUSTER_ID: MkU3OEVBNTcwNTJENDM2Qk
-
-      # Listeners
-      KAFKA_LISTENERS: PLAINTEXT://:9092,INTERNAL://:29092,CONTROLLER://:9093
-      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://localhost:9092,INTERNAL://kafka:29092
-      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,INTERNAL:PLAINTEXT,CONTROLLER:PLAINTEXT
-
-      KAFKA_INTER_BROKER_LISTENER_NAME: INTERNAL
-      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
-      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
-
-      # Single Broker
-      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
-      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
-      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
-
-    volumes:
-      - kafka-data:/var/lib/kafka/data
-
-  kafka-ui:
-    image: provectuslabs/kafka-ui:latest
-    container_name: kafka-ui
-
-    ports:
-      - "18081:8080"
-
-    environment:
-      KAFKA_CLUSTERS_0_NAME: local
-      KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: kafka:29092
-
-    depends_on:
-      - kafka
-
-volumes:
-  kafka-data:
-  postgres18-data:
-    external: true
+      KAFKA_BOOTSTRAP_SERVERS: ${KAFKA_BOOTSTRAP_SERVERS}
+      OUTBOX_POLL_INTERVAL_MS: ${OUTBOX_POLL_INTERVAL_MS}
+      OUTBOX_BATCH_SIZE: ${OUTBOX_BATCH_SIZE}
+      OUTBOX_MAX_RETRY: ${OUTBOX_MAX_RETRY}
+      OUTBOX_TOPIC: ${OUTBOX_TOPIC}
