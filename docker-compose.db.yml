@@ -1,0 +1,24 @@
+services:
+  postgres18:
+    image: postgres:latest
+    container_name: postgres18
+
+    ports:
+      - "15432:5432"
+
+    environment:
+      POSTGRES_USER: ${DB_USERNAME}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME}
+
+    volumes:
+      - postgres18-data:/var/lib/postgresql
+
+  # 로컬 db 파일이 합쳐졌을 때만 publisher가 postgres18을 기다리도록 추가 (merge 시 depends_on 병합됨)
+  publisher:
+    depends_on:
+      - postgres18
+
+volumes:
+  postgres18-data:
+    external: true
