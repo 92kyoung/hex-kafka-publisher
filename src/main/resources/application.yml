@@ -26,7 +26,7 @@ management:
 
 outbox:
   relay:
-    poll-interval-ms: 3000
-    batch-size: 100
-    max-retry: 5
-    topic: onchain.outbox.command
+    poll-interval-ms: ${OUTBOX_POLL_INTERVAL_MS:3000}
+    batch-size: ${OUTBOX_BATCH_SIZE:100}
+    max-retry: ${OUTBOX_MAX_RETRY:5}
+    topic: ${OUTBOX_TOPIC:onchain.outbox.command}
