@@ -45,6 +45,12 @@ config/                    Jackson 등 공통 설정
 인프라 없이도 뜰 수 있게 하기 위함이다 (그럴 땐 `.env`의 `DB_URL`/`KAFKA_BOOTSTRAP_SERVERS`만
 그 주소로 바꾸면 된다). `publisher`는 `Dockerfile`로 매번 새로 빌드된다.
 
+`.env`는 비밀번호가 들어있어 git에 커밋되지 않으므로, 처음 클론했다면 먼저 예시 파일을 복사한다:
+
+```bash
+cp .env.example .env
+```
+
 로컬 Postgres/Kafka까지 전부 같이 띄우려면 세 파일을 합쳐서 실행:
 
 ```bash
@@ -86,10 +92,14 @@ docker compose logs -f publisher
 없다. `./gradlew bootRun`처럼 Docker 밖에서 직접 띄울 때만 필요하다.
 
 ```
-DB_URL              기본값 jdbc:postgresql://localhost:5432/postgres
-DB_USERNAME         기본값 postgres
-DB_PASSWORD         기본값 hanati1!
-KAFKA_BOOTSTRAP_SERVERS   기본값 localhost:9092
+DB_URL                     기본값 jdbc:postgresql://localhost:5432/postgres
+DB_USERNAME                기본값 postgres
+DB_PASSWORD                기본값 hanati1!
+KAFKA_BOOTSTRAP_SERVERS    기본값 localhost:9092
+OUTBOX_POLL_INTERVAL_MS    기본값 3000
+OUTBOX_BATCH_SIZE          기본값 100
+OUTBOX_MAX_RETRY           기본값 5
+OUTBOX_TOPIC               기본값 onchain.outbox.command
 ```
 
 ### 3. 동작 확인
